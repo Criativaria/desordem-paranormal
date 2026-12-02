@@ -9,7 +9,7 @@
     // See also https://aka.ms/tsconfig/module
     "module": "commonjs",
     "target": "esnext",
-    "types": ["jest"],
+    "types": ["node"],
     "esModuleInterop":true,
     // For nodejs:
     // "lib": ["esnext"],
@@ -41,5 +41,8 @@
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
     "skipLibCheck": true,
-  }
+  },
+  "include": [
+  "./node_modules/types-mediawiki"
+]
 }
