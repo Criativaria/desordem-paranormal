@@ -1,6 +1,6 @@
 import { arrayContains, cosineDistance, desc, ilike, sql } from "drizzle-orm";
 import { connection, page } from "../database/schemas";
-import { Connection, Page } from "../services/wiki-service";
+import { Connection, Page } from "../services/wiki-service-api-to-db";
 import { db } from "../database";
 import * as stringSimilarity from "string-similarity";
 import { normalize } from "path";
@@ -15,7 +15,6 @@ export class WikiRepository {
         categories: page.categories,
       })
       .from(page);
-    console.log("teste");
     return pages;
   }
   public static async getConnections() {
@@ -31,9 +30,9 @@ export class WikiRepository {
       .onConflictDoUpdate({
         target: page.id,
         set: {
-          name: sql`excluded.name`,
-          link: sql`excluded.link`,
-          categories: sql`excluded.categories`,
+          name: null,
+          link: null,
+          categories: null,
         },
       });
   }
@@ -65,7 +64,7 @@ export class WikiRepository {
         ...page,
         score: stringSimilarity.compareTwoStrings(
           normalize(page.name),
-          normalizedSearch
+          normalizedSearch,
         ),
       }))
       .filter((p) => p.score > 0.4)

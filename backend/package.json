@@ -10,7 +10,8 @@
     "dev": "tsx watch -r dotenv/config index.ts",
     "update": "npx drizzle-kit push",
     "start": "node -r dotenv/config dist/index.js",
-    "build": "npx tsup-node"
+    "build": "npx tsup-node",
+    "play": "tsx watch src/playground/playground.ts"
   },
   "dependencies": {
     "axios": "^1.13.2",
@@ -22,19 +23,26 @@
     "pg": "^8.16.3",
     "postgres": "^3.4.7",
     "string-similarity": "^4.0.4",
+    "types-mediawiki": "^2.1.0",
     "wikijs": "^6.4.1"
   },
   "devDependencies": {
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.3",
-    "@types/node": "^24.6.2",
+    "@types/node": "^24.19.4",
     "@types/pg": "^8.15.6",
     "@types/string-similarity": "^4.0.2",
     "dotenv": "^17.2.3",
-    "drizzle-kit": "^0.31.6",
+    "drizzle-kit": "^0.31.11",
     "ts-node": "^10.9.2",
     "tsup": "^8.5.1",
     "tsx": "^4.20.6",
     "typescript": "^5.9.3"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.27.2": true,
+    "esbuild@0.27.1": true
   }
 }

@@ -13,7 +13,6 @@ export class WikiController {
     }
 
     pages = await WikiService.getWikiPages();
-
     return res.json(pages);
   }
   public static async getConnections(req: Request, res: Response) {

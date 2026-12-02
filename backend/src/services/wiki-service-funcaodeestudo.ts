@@ -1,9 +1,8 @@
 import * as cheerio from "cheerio";
-import { WikiOp } from "../api/wiki-op";
-import type { Page } from "wikijs";
 
 export class WikiDataManipulationService {
   public static async getPages() {
+    //tirar as pags repetidas
     const pageNames = await WikiOp.getPageNames();
 
     const allPagesRecord: Record<number, Page> = {};
@@ -26,6 +25,7 @@ export class WikiDataManipulationService {
   }
 
   public static async getPageLinks(htmlPage: string) {
+    //buscar só os links das pags
     const cheerioPage = cheerio.load(htmlPage ?? "");
     const links = cheerioPage("a").toArray();
     const allPagesRecord: Record<string, string> = {};

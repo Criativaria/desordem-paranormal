@@ -1,6 +1,6 @@
 import express from "express";
 import { appRoutes } from "./src/routes/routes.js";
-import "./src/utils/cron-job.js";
+// import "./src/utils/cron-job.js";
 import cors from "cors";
 
 async function main() {
@@ -13,7 +13,7 @@ async function main() {
       methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization"],
       credentials: true,
-    })
+    }),
   );
   app.use(express.json());
   app.use(appRoutes);
